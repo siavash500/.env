@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 class TestController extends Controller
 {
     //
-    public function frist () {
-        return view("test");
-    }
+   public function show ($id){
+    return "nemayeshe karbar" . $id ;
+   }
 }
