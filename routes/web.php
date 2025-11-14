@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\Controller; // ✅ حرف بزرگ App
-
+use App\Http\Controllers\FirstController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -43,5 +43,12 @@ Route::get('/students',[Controller::class,'local']);
 //now we use the controller
 
 ///////////////////////////////
+
+
+
+// the next slide
+Route::get('/fcreate', [FirstController::class, 'create'])->name('data.create');
+Route::post('/fcreate', [FirstController::class, 'store'])->name('data.store');
+Route::get('/firsts', [FirstController::class, 'index'])->name('data.index');
 
 
