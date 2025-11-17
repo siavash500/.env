@@ -4,14 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\Controller; // ✅ حرف بزرگ App
 use App\Http\Controllers\FirstController;
+use App\Http\Controllers\TableController;
+use App\Http\Controllers\BookController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-// Route::get('/user{id?}',[Controller::class.'show']);
-
-Route::get('/test',[Controller::class,'jack']);
-Route::get('/students',[Controller::class,'local']);
 //1
 //the Route Paramesters
 // Route::get('/user/{id}',function($id){
@@ -45,10 +40,11 @@ Route::get('/students',[Controller::class,'local']);
 ///////////////////////////////
 
 
+Route::get('/welcome',[TableController::class,'welcome']);
 
-// the next slide
-Route::get('/fcreate', [FirstController::class, 'create'])->name('data.create');
-Route::post('/fcreate', [FirstController::class, 'store'])->name('data.store');
-Route::get('/firsts', [FirstController::class, 'index'])->name('data.index');
-
+Route::get('/bcreate',[BookController::class,'create'])->name('data.create');
+Route::post('/bcreate',[BookController::class,'store'])->name('data.store');
+Route::get('/bshow',[BookController::class,'index'])->name('data.index');
+// the delete button
+Route::delete('/books/{id}',[BookController::class,'destroy'])->name('data.destroy');
 
